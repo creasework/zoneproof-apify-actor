@@ -1,0 +1,9 @@
+{
+  "actorSpecification": 1,
+  "name": "zoneproof-domain-lookup",
+  "title": "Zoneproof Domain Lookup: WHOIS, Availability, DNS, SSL, Headers, Tech",
+  "description": "Look up a list of domains through the Zoneproof API and get one clean JSON row per domain: WHOIS/RDAP (registrar, created/expiry dates, name servers, status), availability, DNS records, SSL certificate expiry, HTTP headers, detected technologies or WHOIS history.",
+  "version": "1.0",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile"
+}

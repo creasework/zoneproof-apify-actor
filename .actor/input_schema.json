@@ -1,0 +1,49 @@
+{
+  "title": "Zoneproof Domain Lookup input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "operation": {
+      "title": "Lookup",
+      "type": "string",
+      "description": "What to look up for each domain. whois: registrar, dates, name servers, status (1 credit). availability: registered or free (1 credit). dns: A, AAAA, MX, NS, TXT, CNAME, SOA, CAA (1 credit). ssl: certificate issuer and expiry (1 credit). headers / tech: HTTP headers or detected technologies of https://<domain> (1 credit). history: WHOIS changes Zoneproof has recorded (10 credits, needs a key with a pack).",
+      "enum": ["whois", "availability", "dns", "ssl", "headers", "tech", "history"],
+      "enumTitles": ["WHOIS / RDAP", "Availability", "DNS records", "SSL certificate", "HTTP headers", "Technologies", "WHOIS history"],
+      "default": "whois",
+      "editor": "select"
+    },
+    "domains": {
+      "title": "Domains",
+      "type": "array",
+      "description": "One domain per line (example.com). For headers and tech you may also give a full https:// URL.",
+      "prefill": ["example.com", "wikipedia.org"],
+      "editor": "stringList"
+    },
+    "apiKey": {
+      "title": "Zoneproof API key",
+      "type": "string",
+      "description": "Your zp_ key. Leave empty and the Actor asks for a free key (500 credits a month); Zoneproof gives one free key per network per 24 h, so on shared Apify servers that can be refused: then get yours at https://zoneproof.creasework.com/free-key and paste it here.",
+      "editor": "textfield",
+      "isSecret": true
+    },
+    "useBulk": {
+      "title": "Bulk WHOIS (keys with a pack)",
+      "type": "boolean",
+      "description": "For whois: send up to 20 domains per request (1 credit per request instead of 1 per domain). A free key falls back to one request per domain.",
+      "default": true
+    },
+    "dnsTypes": {
+      "title": "DNS record types",
+      "type": "string",
+      "description": "For dns: comma-separated subset of A, AAAA, MX, NS, TXT, CNAME, SOA, CAA. Empty = all 8.",
+      "editor": "textfield"
+    },
+    "raw": {
+      "title": "Include raw registry answer",
+      "type": "boolean",
+      "description": "For whois: add the registry's raw RDAP/WHOIS answer.",
+      "default": false
+    }
+  },
+  "required": ["operation", "domains"]
+}
