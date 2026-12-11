@@ -1,0 +1,14 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Zoneproof Domain Lookup output",
+  "description": "One dataset row per domain with the lookup result from the Zoneproof API.",
+  "type": "object",
+  "properties": {
+    "overview": {
+      "type": "string",
+      "title": "Results",
+      "description": "Dataset items: operation, domain, ok, HTTP status, result and error.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    }
+  }
+}

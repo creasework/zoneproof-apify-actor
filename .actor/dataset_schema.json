@@ -1,0 +1,34 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "operation": { "type": "string", "title": "Lookup", "description": "whois, availability, dns, ssl, headers, tech or history." },
+      "domain": { "type": "string", "title": "Domain", "description": "The domain (or URL for headers/tech) that was looked up." },
+      "ok": { "type": "boolean", "title": "OK", "description": "true when the lookup succeeded." },
+      "http_status": { "type": ["integer", "null"], "title": "HTTP status", "description": "Status of the Zoneproof API answer." },
+      "result": { "type": ["object", "null"], "title": "Result", "description": "The Zoneproof API answer for this domain (null on error)." },
+      "error": { "type": ["object", "null"], "title": "Error", "description": "Error code and message (null on success)." },
+      "topup_url": { "type": "string", "title": "Top-up link", "description": "Present when the key ran out of credits: the card link that adds credits to the same key." }
+    },
+    "required": ["operation", "domain", "ok"]
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": { "fields": ["domain", "operation", "ok", "http_status", "result", "error"] },
+      "display": {
+        "component": "table",
+        "properties": {
+          "domain": { "label": "Domain", "format": "text" },
+          "operation": { "label": "Lookup", "format": "text" },
+          "ok": { "label": "OK", "format": "boolean" },
+          "http_status": { "label": "HTTP", "format": "number" },
+          "result": { "label": "Result", "format": "object" },
+          "error": { "label": "Error", "format": "object" }
+        }
+      }
+    }
+  }
+}
